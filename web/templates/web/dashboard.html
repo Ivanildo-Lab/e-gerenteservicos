@@ -117,7 +117,7 @@
                 <li class="p-3 hover:bg-gray-50 transition">
                     <div class="flex justify-between mb-1">
                         <span class="font-bold text-gray-800 text-xs truncate mr-2">
-                            {% if conta.tipo_favorecido == 'FUNCIONARIO' %}{{ conta.funcionario.nome_completo }}{% else %}{{ conta.cadastro.nome|default:"Sem nome" }}{% endif %}
+                            {% if conta.tipo_favorecido == 'FUNCIONARIO' %}{{ conta.funcionario.nome_completo }}{% elif conta.tipo_favorecido == 'FGTS' %}FGTS{% else %}{{ conta.cadastro.nome|default:"Sem nome" }}{% endif %}
                         </span>
                         <span class="font-black text-red-600 text-xs">R$ {{ conta.valor|floatformat:2 }}</span>
                     </div>
@@ -152,7 +152,7 @@
                 <li class="p-3 hover:bg-gray-50 transition">
                     <div class="flex justify-between mb-1">
                         <span class="font-bold text-gray-800 text-xs truncate mr-2">
-                            {% if conta.tipo_favorecido == 'FUNCIONARIO' %}{{ conta.funcionario.nome_completo }}{% else %}{{ conta.cadastro.nome|default:"Sem nome" }}{% endif %}
+                            {% if conta.tipo_favorecido == 'FUNCIONARIO' %}{{ conta.funcionario.nome_completo }}{% elif conta.tipo_favorecido == 'FGTS' %}FGTS{% else %}{{ conta.cadastro.nome|default:"Sem nome" }}{% endif %}
                         </span>
                         <span class="font-black text-amber-600 text-xs">R$ {{ conta.valor|floatformat:2 }}</span>
                     </div>

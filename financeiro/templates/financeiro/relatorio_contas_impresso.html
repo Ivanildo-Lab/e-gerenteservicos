@@ -81,7 +81,7 @@
                     <tr>
                         <td class="py-1 text-gray-600 font-mono">{{ c.data_vencimento|date:"d/m/Y" }}</td>
                         <td class="py-1 font-bold text-gray-800">
-                            {% if c.tipo_favorecido == 'FUNCIONARIO' %}{{ c.funcionario.nome_completo }}{% else %}{{ c.cadastro.nome|default:"-" }}{% endif %}
+                            {% if c.tipo_favorecido == 'FUNCIONARIO' %}{{ c.funcionario.nome_completo }}{% elif c.tipo_favorecido == 'FGTS' %}FGTS{% else %}{{ c.cadastro.nome|default:"-" }}{% endif %}
                         </td>
                         <td class="py-1 text-gray-600">
                             {{ c.descricao }}

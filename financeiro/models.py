@@ -66,6 +66,7 @@ class Conta(ModeloSaaS):
         ('CADASTRO', 'Cliente / Fornecedor'),
         ('FUNCIONARIO', 'Funcionário (Folha / Adiantamento)'),
         ('SIMPLES', 'Simples Nacional'),
+        ('FGTS', 'FGTS'),
     ]
 
     tipo_favorecido = models.CharField(max_length=15, choices=TIPO_FAVORECIDO_CHOICES, default='CADASTRO', verbose_name="Tipo de Favorecido")
@@ -103,6 +104,10 @@ class Conta(ModeloSaaS):
             self.funcionario = None
         elif self.tipo_favorecido == 'FUNCIONARIO':
             self.cadastro = None
+        else:
+            # SIMPLES e FGTS não têm favorecido vinculado
+            self.cadastro = None
+            self.funcionario = None
 
     @property
     def valor_restante(self):

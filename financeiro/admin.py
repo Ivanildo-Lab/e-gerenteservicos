@@ -71,6 +71,10 @@ class ContaAdmin(FinanceiroSaaSAdmin):
     def get_favorecido(self, obj):
         if obj.tipo_favorecido == 'FUNCIONARIO' and obj.funcionario:
             return f"👨‍🔧 {obj.funcionario.nome_completo} (Func)"
+        elif obj.tipo_favorecido == 'FGTS':
+            return "💰 FGTS"
+        elif obj.tipo_favorecido == 'SIMPLES':
+            return "📋 Simples Nacional"
         elif obj.cadastro:
             return f"🏢 {obj.cadastro.nome}"
         return "-"

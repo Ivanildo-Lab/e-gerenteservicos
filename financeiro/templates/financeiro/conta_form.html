@@ -196,32 +196,37 @@
         // Plano de contas mantém a ordem original (código - nome)
         const buscaPlano = criarBuscaInteligente(document.getElementById('id_plano_de_contas'), 'Digite para pesquisar a categoria...', true);
 
+        function limparSelecao(select) {
+            if (!select) return;
+            select.value = '';
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+
         function atualizarFavorecido() {
             const boxStatus = document.getElementById('box_status');
             const boxParcelamento = document.getElementById('box_parcelamento');
-            if (selectFavorecido.value === 'FUNCIONARIO') {
+            const tipo = selectFavorecido.value;
+
+            if (tipo === 'FUNCIONARIO') {
                 boxCadastro.classList.add('hidden');
                 boxFuncionario.classList.remove('hidden');
                 if (boxStatus) boxStatus.classList.remove('hidden');
                 if (boxParcelamento) boxParcelamento.classList.remove('hidden');
-                if (inputCadastro) {
-                    inputCadastro.value = '';
-                    inputCadastro.dispatchEvent(new Event('change', { bubbles: true }));
-                }
-            } else if (selectFavorecido.value === 'SIMPLES') {
+                limparSelecao(inputCadastro);
+            } else if (tipo === 'SIMPLES' || tipo === 'FGTS') {
+                // Sem favorecido vinculado (Simples Nacional / FGTS): esconde as listas
                 boxCadastro.classList.add('hidden');
                 boxFuncionario.classList.add('hidden');
                 if (boxStatus) boxStatus.classList.add('hidden');
                 if (boxParcelamento) boxParcelamento.classList.add('hidden');
+                limparSelecao(inputCadastro);
+                limparSelecao(inputFuncionario);
             } else {
                 boxCadastro.classList.remove('hidden');
                 boxFuncionario.classList.add('hidden');
                 if (boxStatus) boxStatus.classList.remove('hidden');
                 if (boxParcelamento) boxParcelamento.classList.remove('hidden');
-                if (inputFuncionario) {
-                    inputFuncionario.value = '';
-                    inputFuncionario.dispatchEvent(new Event('change', { bubbles: true }));
-                }
+                limparSelecao(inputFuncionario);
             }
         }
         if (selectFavorecido) {

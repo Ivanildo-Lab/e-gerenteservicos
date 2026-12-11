@@ -117,6 +117,8 @@
                             <div class="font-bold text-gray-900">
                                 {% if c.tipo_favorecido == 'FUNCIONARIO' %}
                                     <span class="text-indigo-600"><i class="fa fa-user-tie mr-1 text-xs"></i> {{ c.funcionario.nome_completo }}</span>
+                                {% elif c.tipo_favorecido == 'FGTS' %}
+                                    <span class="text-purple-600"><i class="fa fa-landmark mr-1 text-xs"></i> FGTS</span>
                                 {% else %}
                                     <span><i class="fa fa-building text-gray-400 mr-1 text-xs"></i> {{ c.cadastro.nome|default:"--" }}</span>
                                 {% endif %}
@@ -212,6 +214,8 @@
                         <div class="font-bold text-gray-900">
                             {% if c.tipo_favorecido == 'FUNCIONARIO' %}
                                 <span class="text-indigo-600"><i class="fa fa-user-tie mr-1 text-xs"></i> {{ c.funcionario.nome_completo }}</span>
+                            {% elif c.tipo_favorecido == 'FGTS' %}
+                                <span class="text-purple-600"><i class="fa fa-landmark mr-1 text-xs"></i> FGTS</span>
                             {% else %}
                                 <span><i class="fa fa-building text-gray-400 mr-1 text-xs"></i> {{ c.cadastro.nome|default:"--" }}</span>
                             {% endif %}
@@ -264,7 +268,7 @@
                     </td>
                     <td class="px-6 py-4 text-center whitespace-nowrap">
                         {% if c.status == 'PENDENTE' %}
-                        <button onclick="abrirModalBaixa('{{ c.id }}', '{% if c.tipo_favorecido == 'FUNCIONARIO' %}{{ c.funcionario.nome_completo|escapejs }}{% else %}{{ c.cadastro.nome|default:'Não informado'|escapejs }}{% endif %}', '{{ c.descricao|escapejs }}', '{{ c.valor|floatformat:2 }}', '{% if c.tipo_favorecido == 'FUNCIONARIO' %}{{ c.funcionario.pix|default:'NÃO CADASTRADO'|escapejs }}{% else %}N/A{% endif %}')" 
+                        <button onclick="abrirModalBaixa('{{ c.id }}', '{% if c.tipo_favorecido == 'FUNCIONARIO' %}{{ c.funcionario.nome_completo|escapejs }}{% elif c.tipo_favorecido == 'FGTS' %}FGTS{% else %}{{ c.cadastro.nome|default:'Não informado'|escapejs }}{% endif %}', '{{ c.descricao|escapejs }}', '{{ c.valor|floatformat:2 }}', '{% if c.tipo_favorecido == 'FUNCIONARIO' %}{{ c.funcionario.pix|default:'NÃO CADASTRADO'|escapejs }}{% else %}N/A{% endif %}')" 
                                 class="bg-green-500 hover:bg-green-600 text-white p-1.5 rounded shadow transition hover:scale-110"><i class="fa fa-check"></i></button>
                         {% endif %}
                         <a href="{% url 'financeiro:editar_conta' c.id %}" class="bg-blue-500 text-white p-1.5 rounded shadow ml-1"><i class="fa fa-edit"></i></a>
